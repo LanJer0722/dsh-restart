@@ -1,0 +1,4 @@
+- insert:
+    - id: '@lanjer0722/dsh-restart:host'
+      name: '@lanjer0722/dsh-restart'
+      config: {}

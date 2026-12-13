@@ -1,0 +1,59 @@
+{
+  "name": "@lanjer0722/dsh-restart",
+  "version": "1.0.0",
+  "description": "One-click restart for the DeepSeek Harness desktop app on Windows: a single row in Settings > General > Preferences, no confirmation dialog.",
+  "license": "MIT",
+  "type": "module",
+  "icon": "icon.png",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.png",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "plugin",
+    "restart",
+    "windows",
+    "desktop"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LanJer0722/dsh-restart.git"
+  },
+  "homepage": "https://github.com/LanJer0722/dsh-restart#readme",
+  "bugs": {
+    "url": "https://github.com/LanJer0722/dsh-restart/issues"
+  },
+  "scripts": {
+    "test": "node check.mjs"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
