@@ -20,15 +20,25 @@ A single row in **Settings → General → Preferences**. Click **Restart now** 
 
 ## Install
 
-From dsh-market, or with the DSH profile CLI:
+The plugin is not published to npm; install it from this repository.
+
+**In the app (simplest).** Open **Plugins**, use the install field, and enter the repository address:
 
 ```sh
-dsh plugin add @lanjer0722/dsh-restart
+https://github.com/LanJer0722/dsh-restart
 ```
 
-(The repository is `LanJer0722/dsh-restart`; the npm package is scoped because the unscoped `dsh-restart` name belongs to another plugin.)
+`github:LanJer0722/dsh-restart` works as well. The plugin manager clones the repository into the current profile and composes it.
 
-Once installed, open **Settings → General → Preferences** and use the *Restart DSH* row.
+**From a local clone.** Clone the repository, then install the cloned folder:
+
+```sh
+git clone https://github.com/LanJer0722/dsh-restart.git
+```
+
+The install tool takes the absolute package directory (`plugin_manager` → `install_bundle`), so an in-app agent can install the folder for you — just give it the path.
+
+After installing, open a new session (or restart the app once) so the bundle's Host row is composed, then open **Settings → General → Preferences** and use the *Restart DSH* row.
 
 ## How the restart is performed
 
@@ -77,6 +87,12 @@ MIT
 **要求**：Windows 桌面应用。其它平台会提示不支持重启。
 
 **注意**：重启会中断所有进行中的任务，且没有任何确认步骤；插件不联网、不收集数据、不保留配置。
+
+**安装**：这个插件没有发布到 npm，请直接从本仓库安装。
+
+在应用内安装最简单：打开 **插件** 页，在安装框里填入 `https://github.com/LanJer0722/dsh-restart`（写 `github:LanJer0722/dsh-restart` 也可以），插件管理器会把仓库克隆到当前 profile 并完成装配。也可以先克隆仓库，再把克隆出的目录交给插件安装工具（`plugin_manager` 的 `install_bundle`，参数为目录的绝对路径）；在应用内可以让 agent 帮你装。
+
+安装后开一个新会话（或重启一次应用），让这条插件在 Host 侧装配好，再打开 **设置 → 通用 → 偏好** 使用「重启 DSH」。
 
 Host 侧使用的是 DSH 内部的 Connection RPC 通道，不在公开插件文档里，未来 DSH 升级可能改动它；届时这一行会显示传输错误，需要小幅更新插件。
 
